@@ -36,18 +36,7 @@ streamlit run app.py
 
 La première page (**Accueil & importation**) présente le projet et l’import des données ; puis mapping → recommandation / dashboard.
 
-## Export des résultats
 
-Sur la page **Recommandation**, après un calcul de top-N, un bouton **Télécharger les recommandations (CSV)** génère un fichier en mémoire (aucune écriture disque côté serveur).
-
-## Tests & qualité (en local)
-
-Pas de pipeline CI imposé pour le TP ; en local :
-
-```bash
-python -m ruff check .
-pytest
-```
 
 ## Architecture
 
@@ -60,16 +49,4 @@ La structure suit le planning (`core/`, `ui/`, `tests/`, `data/sample/`) avec **
 
 Interface en **français** uniquement. Algorithme item–item **from scratch** (`core/similarity.py`, etc.) — voir `requirements.txt` pour l’interdiction de scikit-learn / surprise sur la partie reco.
 
-## Déploiement (bonus note)
 
-Pousser le dépôt sur **GitHub** et connecter le repo à **Streamlit Community Cloud** pour obtenir une **URL publique** ; indiquez ce lien en tête du README ou du rapport de TP.
-
-## Contraintes projet
-
-1. Pas de `scikit-learn` / `surprise` / `implicit` pour le filtrage collaboratif (voir commentaires dans `requirements.txt`).
-2. Contrat données : DataFrame **`[user_id, item_id, rating]`** (à partir du Sprint 1).
-3. Pas de persistance disque des données utilisateur (RAM / session) — cf. CDC §5.4.
-
-## Licence
-
-MIT — voir [`LICENSE`](LICENSE).
